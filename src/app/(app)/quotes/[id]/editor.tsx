@@ -796,20 +796,20 @@ export default function QuoteEditor(props: EditorProps) {
                     <table className="w-full text-xs">
                       <thead>
                         <tr className="text-[10.5px] text-[var(--foreground-muted)] border-b border-[var(--border)]">
-                          <th className="px-2 py-2 text-right font-bold w-8">#</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[160px]">الفقرة</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[32px] w-8 sticky right-0 z-10 bg-white">#</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[160px] w-40 sticky right-8 z-10 bg-white shadow-[-1px_0_0_var(--border)]">الفقرة</th>
                           <th className="px-2 py-2 text-right font-bold min-w-[220px]">التفاصيل</th>
                           <th className="px-2 py-2 text-right font-bold min-w-[180px] bg-[var(--brand-light)]" title="ملاحظة داخلية تشرح أساس التسعير — لا تظهر للعميل أبداً">النوتة الحسابية *</th>
-                          <th className="px-2 py-2 text-right font-bold w-24">الوحدة</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[110px]">الكمية</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[110px]">الوحدة</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[100px]">الكمية</th>
                           <th className="px-2 py-2 text-right font-bold min-w-[80px]" title="مدة تنفيذ تقديرية للفقرة — إعلامية، لا تدخل في حساب جدول التنفيذ الزمني">المدة (يوم)</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[140px] bg-[var(--brand-light)]">الكلفة *</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[120px] bg-[var(--brand-light)]">الكلفة *</th>
                           <th className="px-1 py-2 text-right font-bold min-w-[80px] bg-[var(--brand-light)]">الربح % *</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[140px]">سعر الوحدة</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[150px]">المجموع</th>
-                          <th className="px-2 py-2 text-right font-bold min-w-[130px] bg-[var(--brand-light)]" title={meta.distribute_overhead ? "شامل حصة الفقرة من مصاريف المشروع بعد توزيعها على الكلفة" : undefined}>الربح *</th>
-                          <th className="px-2 py-2 text-right font-bold w-10">إخفاء</th>
-                          <th className="px-2 py-2 w-32"></th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[120px]">سعر الوحدة</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[120px]">المجموع</th>
+                          <th className="px-2 py-2 text-right font-bold min-w-[110px] bg-[var(--brand-light)]" title={meta.distribute_overhead ? "شامل حصة الفقرة من مصاريف المشروع بعد توزيعها على الكلفة" : undefined}>الربح *</th>
+                          <th className="px-2 py-2 text-center font-bold min-w-[48px]">إخفاء</th>
+                          <th className="px-2 py-2 min-w-[200px]"></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -823,8 +823,8 @@ export default function QuoteEditor(props: EditorProps) {
                           const c = eff ? computeItem(eff) : raw;
                           return (
                             <tr key={it.id} className="border-b border-[var(--border)] last:border-0">
-                              <td className="px-2 py-1.5 text-[var(--foreground-muted)] tabular">{ii + 1}</td>
-                              <td className="px-2 py-1.5">
+                              <td className="px-2 py-1.5 text-[var(--foreground-muted)] tabular sticky right-0 z-10 bg-white">{ii + 1}</td>
+                              <td className="px-2 py-1.5 sticky right-8 z-10 bg-white shadow-[-1px_0_0_var(--border)]">
                                 <textarea
                                                                     disabled={!editable}
                                                                     defaultValue={it.name}
@@ -858,7 +858,7 @@ export default function QuoteEditor(props: EditorProps) {
                                   onInput={(e) => autoGrowTextarea(e.currentTarget)}
                                   rows={1}
                                   className={rowTextareaCls}
-                                  placeholder="لماذا هذا السعر؟ اكتب التفاصيل التي بُني عليها السعر (لا يراها العميل)"
+                                  placeholder="أساس السعر (لا يراه العميل)"
                                   title={it.internal_note}
                                   />
                               </td>
